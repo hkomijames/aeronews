@@ -1,8 +1,9 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { GoogleAnalytics } from '@next/third-parties/google'; 
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
-import { Analytics} from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
   title: "Aero Saga",
   description: "Stay up to date with the latest airport and airplane news",
   icons: {
-    icon: "/favicon.png",       
-    apple: "/apple-touch-icon.png", 
+    icon: "/favicon.png",
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     siteName: "Aero Saga",
@@ -43,10 +44,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    'name': 'Aero Saga',
-    'url': 'https://aerosaga.com'
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Aero Saga",
+    url: "https://aerosaga.com",
   };
 
   return (
@@ -55,21 +56,25 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
+        {process.env.NEXT_PUBLIC_ADSENSE_ID && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
+
       <body className="min-h-full flex flex-col">
         {children}
 
         <Analytics />
 
-        {/* 
-          ✅ COMPLIANT GOOGLE CONSENT MODE V2 SCRIPT
-          This explicitly hardcodes default parameters to 'denied' right before GA4 triggers.
-          This will compile perfectly, pass the AdSense automated review, and won't break your images.
-        */}
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <script
