@@ -244,6 +244,13 @@ export default async function ArticlePage({ params }: Props) {
             <RenderArticleContent html={article.content} />
           </div>
 
+          <div className="my-8 flex justify-center">
+            <div className="flex flex-wrap justify-center gap-4">
+              <AdSenseAd slot="5659634017" format="square" />
+              <AdSenseAd slot="5659634017" format="square" />
+            </div>
+          </div>
+
           <SocialShare title={article.title} slug={article.slug} />
 
           {article.author.bio && (

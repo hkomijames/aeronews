@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -10,9 +11,13 @@ declare global {
 
 interface AdSenseAdProps {
   slot: string;
+  format?: "responsive" | "square";
 }
 
-export default function AdSenseAd({ slot }: AdSenseAdProps) {
+export default function AdSenseAd({
+  slot,
+  format = "responsive",
+}: AdSenseAdProps) {
   const adRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
 
@@ -33,15 +38,27 @@ export default function AdSenseAd({ slot }: AdSenseAdProps) {
 
   if (!publisherId) return null;
 
+  const isSquare = format === "square";
+
   return (
     <ins
       ref={adRef}
       className="adsbygoogle"
-      style={{ display: "block" }}
+      style={
+        isSquare
+          ? {
+              display: "inline-block",
+              width: "300px",
+              height: "250px",
+            }
+          : { display: "block" }
+      }
       data-ad-client={publisherId}
       data-ad-slot={slot}
-      data-ad-format="auto"
-      data-full-width-responsive="true"
+      {...(!isSquare && {
+        "data-ad-format": "auto",
+        "data-full-width-responsive": "true",
+      })}
     />
   );
 }
