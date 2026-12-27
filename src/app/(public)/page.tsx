@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { unstable_cache } from 'next/cache';
 import nextDynamic from 'next/dynamic';
 import MostReadList from './components/MostReadList';
+import AdSenseAd from './components/AdSenseAd';
 
 // ─── STOP TIME-BASED CHECKS: CACHE INDEFINITELY AT GLOBAL EDGE CDN ───
 export const dynamic = 'force-static';
@@ -99,6 +100,7 @@ export default async function PublicHomePage() {
   </div>
 </section>
 
+<AdSenseAd slot="1603703465" />
 
       {/* ─── 2. AIRPLANE + AIRPORT NEWS SECTION ─── */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
@@ -163,6 +165,8 @@ export default async function PublicHomePage() {
               </div>
             </section>
 
+            <AdSenseAd slot="1603703465" />
+
             <section className="bg-slate-50/30 border-t border-slate-100 pt-12">
               <div className="flex justify-between items-baseline border-b border-slate-100 pb-3 mb-6">
                 <h2 className="text-xl font-black tracking-tight text-slate-900">Airport Saga</h2>
@@ -224,6 +228,7 @@ export default async function PublicHomePage() {
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-8 h-fit">
+            <AdSenseAd slot="3556214858" />
             <MostReadList
               title="Most Read"
               titleClassName="font-black text-sm text-slate-900 uppercase tracking-wider"
@@ -236,6 +241,7 @@ export default async function PublicHomePage() {
             />
 
             <NewsletterForm />
+            <AdSenseAd slot="3556214858" />
           </aside>
         </div>
       </div>
