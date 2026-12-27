@@ -6,6 +6,7 @@ import { cache } from 'react'; // ─── IMPORT NATIVE REACT CACHE UTILITY �
 import { RenderArticleContent } from '@/lib/tweet-parser';
 import nextDynamic from 'next/dynamic';
 import MostReadList from '../../components/MostReadList';
+import AdSenseAd from '../../components/AdSenseAd';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -226,6 +227,9 @@ export default async function ArticlePage({ params }: Props) {
               />
             </div>
           )}
+          <div className="my-8 min-h-25">
+  <AdSenseAd slot="1603703465" />
+</div>
           {/* ─── OPTIMIZED RENDERING CONTAINER: CONFINES PRE-WRAP STRUCTURAL SHIFTS STRICTLY TO TEXT PARAGRAPHS ─── */}
           <div 
             className="prose prose-slate max-w-none text-slate-800 leading-relaxed article-content font-serif tracking-normal
