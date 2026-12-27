@@ -100,7 +100,9 @@ export default async function PublicHomePage() {
   </div>
 </section>
 
-<AdSenseAd slot="1603703465" />
+<div className="my-8 flex justify-center">
+  <AdSenseAd slot="1603703465" />
+</div>
 
       {/* ─── 2. AIRPLANE + AIRPORT NEWS SECTION ─── */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
