@@ -294,6 +294,8 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* ─── THE PERSISTENT VISUAL SIDEBAR COMPARTMENT ROW ─── */}
         <aside className="space-y-8 lg:col-span-1 lg:sticky lg:top-8 h-fit">
+
+          <AdSenseAd slot="3556214858" />
           
           {/* Most Read Component */}
           <MostReadList
@@ -309,6 +311,7 @@ export default async function ArticlePage({ params }: Props) {
 
           {/* Flight Briefing Box */}
           <NewsletterForm />
+          <AdSenseAd slot="3556214858" />
         </aside>
 
       </div>
